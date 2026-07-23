@@ -9,7 +9,7 @@ namespace GtMotive.Estimate.Microservice.Domain.Entities
     public class Vehicle
     {
         /// <summary>
-        /// Initializes a new instance of <see cref="Vehicle"/>.
+        /// Initializes a new instance of the <see cref="Vehicle"/> class.
         /// </summary>
         /// <param name="id">Unique identifier of the vehicle.</param>
         /// <param name="brand">Brand.</param>
