@@ -7,6 +7,21 @@ namespace GtMotive.Estimate.Microservice.Domain.Entities
     /// </summary>
     public class Rental
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Rental"/> class.
+        /// </summary>
+        /// <param name="id">The unique identifier of the rental.</param>
+        /// <param name="vehicleId">The identifier of the rented vehicle.</param>
+        /// <param name="customerId">The identifier of the customer.</param>
+        /// <param name="rentDate">The start date of the rental.</param>
+        public Rental(Guid id, Guid vehicleId, string customerId, DateTime rentDate)
+        {
+            Id = id;
+            VehicleId = vehicleId;
+            CustomerId = customerId;
+            RentDate = rentDate;
+        }
+
         /// <summary>Gets the unique identifier of the rental.</summary>
         public Guid Id { get; internal set; }
 

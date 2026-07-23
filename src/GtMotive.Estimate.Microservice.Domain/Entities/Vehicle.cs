@@ -18,7 +18,27 @@ namespace GtMotive.Estimate.Microservice.Domain.Entities
         /// <param name="manufacturingDate">Manufacturing date.</param>
         public Vehicle(Guid id, string brand, string model, string plate, DateTime manufacturingDate)
         {
-            if (ManufacturingDate.Year < DateTime.Today.AddYears(-5).Year)
+            if (id == Guid.Empty)
+            {
+                throw new ArgumentException("Vehicle id cannot be empty.", nameof(id));
+            }
+
+            if (string.IsNullOrWhiteSpace(brand))
+            {
+                throw new ArgumentException("Brand is required.", nameof(brand));
+            }
+
+            if (string.IsNullOrWhiteSpace(model))
+            {
+                throw new ArgumentException("Model is required.", nameof(model));
+            }
+
+            if (string.IsNullOrWhiteSpace(plate))
+            {
+                throw new ArgumentException("Plate is required.", nameof(plate));
+            }
+
+            if (manufacturingDate.Date < DateTime.Today.AddYears(-5).Date)
             {
                 throw new DomainException("Vehicle older than five years.");
             }
@@ -26,8 +46,8 @@ namespace GtMotive.Estimate.Microservice.Domain.Entities
             Id = id;
             Brand = brand;
             Model = model;
-            Plate = plate;
-            ManufacturingDate = manufacturingDate;
+            Plate = plate.ToUpperInvariant();
+            ManufacturingDate = manufacturingDate.Date;
             Status = VehicleStatus.Available;
         }
 
@@ -48,5 +68,33 @@ namespace GtMotive.Estimate.Microservice.Domain.Entities
 
         /// <summary>Gets a value indicating whether the vehicle is available for rental.</summary>
         public VehicleStatus Status { get; internal set; }
+
+        /// <summary>
+        /// Rent the vehicle.
+        /// </summary>
+        /// <exception cref="DomainException">Thrown if the vehicle is already rented.</exception>
+        public void Rent()
+        {
+            if (Status == VehicleStatus.Rented)
+            {
+                throw new DomainException("Vehicle is already rented.");
+            }
+
+            Status = VehicleStatus.Rented;
+        }
+
+        /// <summary>
+        /// Return the vehicle (makes it available).
+        /// </summary>
+        /// <exception cref="DomainException">Thrown if the vehicle is already available.</exception>
+        public void Return()
+        {
+            if (Status == VehicleStatus.Available)
+            {
+                throw new DomainException("Vehicle is already available.");
+            }
+
+            Status = VehicleStatus.Available;
+        }
     }
 }
