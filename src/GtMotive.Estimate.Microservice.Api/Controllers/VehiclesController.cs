@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
 using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.CreateVehicle;
+using GtMotive.Estimate.Microservice.ApplicationCore.UseCases.GetAvailableVehicles;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -57,6 +58,18 @@ namespace GtMotive.Estimate.Microservice.Api.Controllers
         public IActionResult GetVehicleById(Guid id)
         {
             return id == Guid.Empty ? NotFound() : Ok();
+        }
+
+        /// <summary>
+        /// Lists all available vehicles in the fleet.
+        /// </summary>
+        /// <returns>List of available vehicles.</returns>
+        [HttpGet("available")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetAvailableVehicles()
+        {
+            var result = await _mediator.Send(new GetAvailableVehiclesRequest());
+            return Ok(result);
         }
     }
 }
