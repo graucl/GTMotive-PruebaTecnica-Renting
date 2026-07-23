@@ -14,7 +14,7 @@ namespace GtMotive.Estimate.Microservice.Domain.Entities
         /// <param name="vehicleId">The identifier of the rented vehicle.</param>
         /// <param name="customerId">The identifier of the customer.</param>
         /// <param name="rentDate">The start date of the rental.</param>
-        public Rental(Guid id, Guid vehicleId, string customerId, DateTime rentDate)
+        public Rental(Guid id, Guid vehicleId, Guid customerId, DateTime rentDate)
         {
             Id = id;
             VehicleId = vehicleId;
@@ -29,7 +29,7 @@ namespace GtMotive.Estimate.Microservice.Domain.Entities
         public Guid VehicleId { get; internal set; }
 
         /// <summary>Gets the customer identifier.</summary>
-        public string CustomerId { get; internal set; }
+        public Guid CustomerId { get; internal set; }
 
         /// <summary>Gets the start date.</summary>
         public DateTime RentDate { get; internal set; }
