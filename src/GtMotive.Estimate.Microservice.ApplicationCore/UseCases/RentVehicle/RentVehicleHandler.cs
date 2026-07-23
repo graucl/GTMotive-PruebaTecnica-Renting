@@ -51,10 +51,7 @@ namespace GtMotive.Estimate.Microservice.ApplicationCore.UseCases.RentVehicle
                 throw new DomainException($"Vehicle '{request.VehicleId}' was not found.");
             }
 
-            var activeRental = await _rentalRepository
-                .GetActiveRentalByCustomerAsync(
-                    request.CustomerId,
-                    cancellationToken);
+            var activeRental = await _rentalRepository.GetActiveRentalByCustomerAsync(request.CustomerId, cancellationToken);
 
             if (activeRental is not null)
             {
