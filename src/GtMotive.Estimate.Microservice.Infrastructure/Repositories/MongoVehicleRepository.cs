@@ -25,10 +25,7 @@ namespace GtMotive.Estimate.Microservice.Infrastructure.Repositories
 
         public async Task UpdateAsync(Vehicle vehicle, CancellationToken cancellationToken)
         {
-            await _vehicles.ReplaceOneAsync(
-                x => x.Id == vehicle.Id,
-                vehicle,
-                cancellationToken: cancellationToken);
+            await _vehicles.ReplaceOneAsync(x => x.Id == vehicle.Id, vehicle, cancellationToken: cancellationToken);
         }
 
         public async Task<Vehicle> GetByIdAsync(Guid id, CancellationToken cancellationToken)

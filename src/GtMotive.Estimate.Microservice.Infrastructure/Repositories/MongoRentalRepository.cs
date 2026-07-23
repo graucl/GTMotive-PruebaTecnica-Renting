@@ -38,10 +38,7 @@ namespace GtMotive.Estimate.Microservice.Infrastructure.Repositories
 
         public async Task UpdateAsync(Rental rental, CancellationToken cancellationToken)
         {
-            await _rentals.ReplaceOneAsync(
-                x => x.Id == rental.Id,
-                rental,
-                cancellationToken: cancellationToken);
+            await _rentals.ReplaceOneAsync(x => x.Id == rental.Id, rental, cancellationToken: cancellationToken);
         }
     }
 }
